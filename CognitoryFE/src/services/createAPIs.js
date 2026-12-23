@@ -9,10 +9,7 @@ export const upload = async (filesArray) => {
       formData.append("images", file);
     });
 
-    const response = await api.post(
-      "https://api.gradenext.com/api/upload-images/",
-      formData
-    );
+    const response = await api.post("/util/upload-images", formData);
     return response?.data;
   } catch (error) {
     console.error("Upload error:", error);
