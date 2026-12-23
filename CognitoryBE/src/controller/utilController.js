@@ -1,5 +1,4 @@
 import fs from "fs/promises";
-import { openAsBlob } from "fs";
 import { upload } from "../utils/upload.js";
 import handleError from "../helper/handleError.js";
 import handleSuccess from "../helper/handleSuccess.js";
@@ -60,7 +59,8 @@ export const uploadQuestionImages = async (req, res) => {
 
     const form = new FormData();
     for (const image of images) {
-      const blob = await openAsBlob(image.tempFilePath, { type: image.mimetype });
+      // readFile + Blob works on Node 18; fs.openAsBlob does not exist there.
+      const blob = new Blob([await fs.readFile(image.tempFilePath)], { type: image.mimetype });
       form.append("images", blob, image.name);
     }
 
